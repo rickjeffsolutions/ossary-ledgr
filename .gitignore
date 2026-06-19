@@ -1,0 +1,93 @@
+# ossary-ledgr .gitignore
+# started this at 11pm, it's now 2am, Renata keeps committing donor_export_FINAL.csv
+# and i am LOSING MY MIND
+
+# --- env / secrets ---
+.env
+.env.*
+!.env.example
+*.secret
+config/secrets.yml
+config/credentials.yml
+secrets/
+keys/
+certs/*.pem
+certs/*.key
+
+# API keys — Fatima said she'd move these to vault "next sprint" (that was april)
+api_keys.json
+service_account.json
+gcp_creds.json
+firebase_admin_sdk.json
+
+# THE CSV. YOU KNOW THE ONE. DO NOT COMMIT IT.
+# ticket OSSA-114 has been open since february btw
+donor_export*.csv
+donor_list*.csv
+*_with_ssn*.csv
+*_ssn_*.csv
+*FINAL*.csv
+*_real_donors*.xlsx
+*_REAL_*.xlsx
+exports/
+raw_data/
+
+# freezer logs — these are enormous and change every 6 hours, not our problem
+freezer_logs/
+*.freezer.log
+*.cryo.log
+cryo_snapshots/
+temp_readings*.jsonl
+
+# local dev garbage
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+dist/
+build/
+.cache/
+*.egg-info/
+
+# editor nonsense
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# logs in general
+logs/
+*.log
+npm-debug.log*
+
+# DB dumps — see OSSA-88, someone pushed a full prod dump in october
+*.sql
+*.dump
+*.db
+*.sqlite
+*.sqlite3
+db_backups/
+
+# test fixtures with real data (László please stop doing this)
+tests/fixtures/real_*.json
+tests/fixtures/*_prod_*.json
+tests/data/actual_*
+
+# chain-of-custody audit exports — too big, generated on demand
+audits/exports/
+coc_reports/
+*.coc.pdf
+
+# misc
+*.bak
+*.tmp
+.terraform/
+terraform.tfstate*
+*.tfvars
+!example.tfvars
